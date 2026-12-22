@@ -24,11 +24,11 @@ export default function Lifts() {
           </p>
         </div>
         <Image
-          src="/shots/meet.jpg"
-          alt="Kevin on the platform, about to deadlift at a competition"
-          width={266}
-          height={400}
-          unoptimized
+          src="/shots/meet.webp"
+          alt="Kevin standing over the bar before his third deadlift, 220 kg, at the Central Canadian Championships"
+          width={1125}
+          height={1600}
+          sizes="(max-width: 60rem) 92vw, 28rem"
         />
       </div>
       <Barbell view="lifts" plates={plates} label={`A barbell loaded to ${lb} pounds`} />

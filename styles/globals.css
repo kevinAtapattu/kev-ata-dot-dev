@@ -468,7 +468,8 @@ footer {
 }
 
 .lifts__intro img {
-  width: 13rem;
+  width: 100%;
+  max-width: 28rem;
   height: auto;
   border-radius: 4px;
 }
