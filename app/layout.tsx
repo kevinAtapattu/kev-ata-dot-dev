@@ -9,7 +9,7 @@ const description =
   "Software engineering intern at IBM, founding engineer at Musaic and competitive powerlifter. Graduating from Carleton in 2027.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kev-ata-dot-dev.vercel.app"),
+  metadataBase: new URL("https://kevdotdev.vercel.app"),
   title,
   description,
   openGraph: { title, description, url: "/", type: "website" }
