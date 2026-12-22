@@ -32,3 +32,6 @@ coverage
 # Content cache
 /.turbo
 .vercel
+
+# TypeScript
+*.tsbuildinfo

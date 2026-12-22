@@ -1,46 +1,35 @@
 import type { Metadata } from "next";
-import { Inter, Anton, IBM_Plex_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "../styles/globals.css";
-import "../styles/gravity.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
-  variable: "--font-inter",
-  display: "swap"
-});
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
 
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-anton",
-  display: "swap"
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap"
-});
+const title = "Kevin Atapattu, software engineer";
+const description =
+  "Software engineering intern at IBM, founding engineer at Musaic and competitive powerlifter. Graduating from Carleton in 2027.";
 
 export const metadata: Metadata = {
-  title: "Kevin Atapattu — Software Engineer",
-  description:
-    "CS student at Carleton, engineering at IBM. Building goated products with discipline and intent."
+  metadataBase: new URL("https://kev-ata-dot-dev.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", type: "website" }
 };
 
-export default function RootLayout({
-  children
-}: {
-  children: React.ReactNode;
-}) {
+// Runs before the first paint, so the page never flashes the wrong theme.
+const setTheme = `
+let theme;
+try { theme = localStorage.theme } catch {}
+document.documentElement.dataset.theme =
+  theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${anton.variable} ${plexMono.variable}`}
-    >
-      <body className="antialiased">{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: setTheme }} />
+      </head>
+      <body className={archivo.className}>{children}</body>
     </html>
   );
 }
